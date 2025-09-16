@@ -1,0 +1,120 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Management System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+    }
+    h2 {
+      color: #282727f2;
+    }
+    input, button {
+      margin: 5px 0;
+      padding: 8px;
+      width: 100%;
+      max-width: 300px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #aaaaaada;
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background-color: #f4f4f4;
+    }
+    .delete-btn {
+      background-color: #f44936;
+      color: black;
+      border: none;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Student Management System</h2>
+
+  <div>
+    <input type="text" id="studentId" placeholder="Student ID" />
+    <input type="text" id="studentName" placeholder="Name" />
+    <input type="number" id="studentAge" placeholder="Age" />
+    <input type="text" id="studentSec" placeholder="Sec" />
+    <input type="text" id="studentGrade" placeholder="Grade" />
+    
+    <button onclick="addStudent()">Add Student</button>
+  </div>
+
+  <table id="studentTable">
+    <thead>
+      <tr>
+        <th>ID</th><th>Name</th><th>Age</th><th>Sec</th><th>Grade</th><th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Student rows go here -->
+    </tbody>
+  </table>
+
+  <script>
+    const students = [];
+
+    function addStudent() {
+      const id = document.getElementById("studentId").value.trim();
+      const name = document.getElementById("studentName").value.trim();
+      const age = document.getElementById("studentAge").value.trim();
+      const sec = document.getElementById("studentSec").value.trim();
+      const grade = document.getElementById("studentGrade").value.trim(); 
+
+      if (!id || !name || !age || !sec || !grade) {
+        alert("Please fill out all fields.");
+        return;
+      }
+
+      students.push({ id, name, age, sec, grade });
+      displayStudents();
+      clearForm();
+    }
+
+    function deleteStudent(index) {
+      students.splice(index, 1); // delete only one student
+      displayStudents();
+    }
+
+    function displayStudents() {
+      const tbody = document.getElementById("studentTable").getElementsByTagName("tbody")[0];
+      tbody.innerHTML = "";
+
+      students.forEach((student, index) => {
+        const row = tbody.insertRow();
+        row.innerHTML = `
+          <td>${student.id}</td>
+          <td>${student.name}</td>
+          <td>${student.age}</td>
+          <td>${student.sec}</td>
+          <td>${student.grade}</td>
+          <td><button class="delete-btn" onclick="deleteStudent(${index})">Delete</button></td>
+        `;
+      });
+    }
+
+    function clearForm() {
+      document.getElementById("studentId").value = "";
+      document.getElementById("studentName").value = "";
+      document.getElementById("studentAge").value = "";
+      document.getElementById("studentSec").value = "";
+      document.getElementById("studentGrade").value = "";
+    }
+  </script>
+
+</body>
+</html>
